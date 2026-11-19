@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="description" content="Kubus Rubik 3D interaktif yang dibangun dengan HTML, CSS 3D, dan JavaScript.">
+  <title>Functional 3D Rubik</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Functional 3D Rubik — beranda">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>RUBIK<span class="brand-dot">.</span>LAB</span>
+      </a>
+      <div class="top-actions">
+        <button class="text-btn" id="soundBtn" aria-pressed="true"><span class="status-dot"></span> Sound on</button>
+        <button class="icon-btn" id="helpBtn" aria-label="Bantuan keyboard">?</button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="eyebrow">Interactive CSS experiment <span>№ 01</span></p>
+        <h1 id="title">FUNCTIONAL<br><em>3D RUBIK</em></h1>
+        <p class="lede">Pilih sisi, tentukan row atau column, lalu putar. Semua 26 keping menyimpan posisi dan orientasinya sendiri.</p>
+        <div class="stats" aria-label="Status permainan">
+          <div><span>GERAKAN</span><strong id="moveCount">000</strong></div>
+          <div><span>WAKTU</span><strong id="timer">00:00</strong></div>
+          <div><span>STATUS</span><strong id="gameStatus">SOLVED</strong></div>
+        </div>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="orbit-label orbit-top" aria-hidden="true">DRAG TO ORBIT</div>
+        <div class="stage" id="stage" tabindex="0" aria-label="Kubus Rubik 3D interaktif. Gunakan tombol arah untuk memilih sisi.">
+          <div class="scene" id="scene">
+            <div class="cube" id="cube"></div>
+          </div>
+          <div class="selection-badge" id="selectionBadge">FRONT · ROW 1 · COL 1</div>
+        </div>
+        <div class="orbit-hint" aria-hidden="true">↔</div>
+      </div>
+
+      <aside class="control-panel" aria-label="Kontrol permainan">
+        <div class="panel-heading">
+          <span>CONTROL DECK</span>
+          <b id="faceCode">F</b>
+        </div>
+
+        <div class="control-group">
+          <p>01 / PILIH SISI</p>
+          <div class="dpad">
+            <button data-key="ArrowUp" aria-label="Sisi atas">↑</button>
+            <button data-key="ArrowLeft" aria-label="Sisi kiri">←</button>
+            <button class="dpad-center" id="faceName" aria-label="Sisi aktif">F</button>
+            <button data-key="ArrowRight" aria-label="Sisi kanan">→</button>
+            <button data-key="ArrowDown" aria-label="Sisi bawah">↓</button>
+          </div>
+          <small>Arrow keys mengubah sisi aktif</small>
+        </div>
+
+        <div class="control-group">
+          <p>02 / PILIH LAYER</p>
+          <div class="wide-keys">
+            <button data-key="PageUp"><kbd>PG↑</kbd><span>ROW <b id="rowValue">1</b></span></button>
+            <button data-key="PageDown"><kbd>PG↓</kbd><span>COL <b id="colValue">1</b></span></button>
+          </div>
+          <small>Tekan berulang untuk berpindah 1—3</small>
+        </div>
+
+        <div class="control-group">
+          <p>03 / PUTAR</p>
+          <div class="wasd">
+            <button data-key="w"><kbd>W</kbd><span>Row −</span></button>
+            <button data-key="a"><kbd>A</kbd><span>Col −</span></button>
+            <button data-key="s"><kbd>S</kbd><span>Row +</span></button>
+            <button data-key="d"><kbd>D</kbd><span>Col +</span></button>
+          </div>
+        </div>
+
+        <div class="game-actions">
+          <button class="action-primary" id="scrambleBtn">SCRAMBLE</button>
+          <button class="action-secondary" id="resetBtn">RESET</button>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <span>26 CUBIES / 54 STICKERS / PURE CSS 3D</span>
+      <span>INSPIRED BY WAHNI ADNANI'S CSS RUBIK STUDY</span>
+    </footer>
+  </main>
+
+  <dialog id="helpDialog">
+    <button class="dialog-close" id="closeHelp" aria-label="Tutup">×</button>
+    <p class="eyebrow">CONTROL MANUAL</p>
+    <h2>PUTAR DENGAN KEYBOARD</h2>
+    <dl>
+      <div><dt>↑ ↓ ← →</dt><dd>Pilih sisi kubus</dd></div>
+      <div><dt>Page Up</dt><dd>Pindah row 1—3</dd></div>
+      <div><dt>Page Down</dt><dd>Pindah column 1—3</dd></div>
+      <div><dt>W / S</dt><dd>Putar row berlawanan / searah</dd></div>
+      <div><dt>A / D</dt><dd>Putar column berlawanan / searah</dd></div>
+      <div><dt>Drag</dt><dd>Orbit kamera bebas</dd></div>
+    </dl>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
